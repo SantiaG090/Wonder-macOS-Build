@@ -165,3 +165,48 @@ AI-assisted engineering and documentation using ChatGPT.
 ---
 
 *Exploring the limits of Apple Silicon, one project at a time.*
+
+## Getting Started
+
+### 1. Clone this engineering repository
+
+```bash
+git clone https://github.com/SantiaG090/Wonder-macOS-Build.git
+cd Wonder-macOS-Build
+```
+
+### 2. Check your development environment
+
+```bash
+bash scripts/check-environment.sh
+```
+
+The diagnostic checks macOS, ARM64 architecture,
+development tools and the minimum CMake version.
+
+No dependencies are installed automatically.
+
+### 3. Read the technical documentation
+
+- [Reproducibility reference](docs/reproducibility.md)
+- [Installation guide](docs/installation.md)
+- [Architecture](docs/architecture.md)
+- [Performance](docs/performance.md)
+- [Troubleshooting](docs/troubleshooting.md)
+
+### 4. Consult the upstream project
+
+[SuperMarioWonderRecomp](https://github.com/BelmanteGu/SuperMarioWonderRecomp)
+
+Follow the authorized upstream documentation for source
+code and runtime preparation.
+
+## Reproducibility Status
+
+- [x] Local development environment documented
+- [x] Environment diagnostic implemented
+- [x] Automated environment validation passed
+- [ ] End-to-end reproduction on a clean machine
+- [ ] Independent third-party validation
+
+This repository does not include copyrighted game content.
