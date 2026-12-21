@@ -37,10 +37,12 @@ jobs:
             docs/performance.md \
             docs/troubleshooting.md \
             docs/installation.md \
+            docs/reproducibility.md \
             scripts/launch.sh \
             scripts/verify.sh \
             scripts/package-app.sh \
-            scripts/backup.sh
+            scripts/backup.sh \
+            scripts/check-environment.sh
           do
             test -s "$FILE" || exit 1
             echo "[PASS] $FILE"
@@ -66,37 +68,35 @@ jobs:
           test "$(uname -m)" = "arm64"
           echo "[PASS] Apple Silicon environment."
 
-      - name: Test application packaging
+      - name: Validate development environment
         run: |
-          OUTPUT="$(mktemp -d)"
-          bash scripts/package-app.sh "$OUTPUT"
-          APP="$OUTPUT/Super Mario Bros. Wonder.app"
+          bash scripts/check-environment.sh
+
+      - name: Test macOS application packaging
+        run: |
+          WORK="$(mktemp -d "$RUNNER_TEMP/packaging.XXXXXX")"
+          bash scripts/package-app.sh "$WORK"
+          APP="$WORK/Super Mario Bros. Wonder.app"
+
           test -d "$APP/Contents/MacOS"
           test -d "$APP/Contents/Resources"
           test -d "$APP/Contents/Frameworks"
           plutil -lint "$APP/Contents/Info.plist"
-          echo "[PASS] Application template validated."
+
+          printf 'int main(void) { return 0; }\n' > "$WORK/test.c"
+          clang -arch arm64 "$WORK/test.c" -o "$WORK/test"
+
+          mkdir -p "$APP/Contents/Resources/Wonder-nativo"
+          cp "$WORK/test" "$APP/Contents/Resources/Wonder-nativo/wonder"
+          cp "$WORK/test" "$APP/Contents/MacOS/WonderLauncher"
+
+          codesign --force --sign - "$APP"
+          bash scripts/verify.sh "$APP"
+          "$APP/Contents/MacOS/WonderLauncher"
+
+          echo "[PASS] Application packaging test completed"
 
       - name: Validation summary
         run: |
           echo "## Engineering Validation" >> "$GITHUB_STEP_SUMMARY"
           echo "All configured validation checks passed." >> "$GITHUB_STEP_SUMMARY"
-      
-      - name: Validate development environment
-        run: |
-          bash -n scripts/check-environment.sh
-          bash scripts/check-environment.sh
-            - name: Test macOS application packaging
-        run: |
-          WORK="$(mktemp -d "$RUNNER_TEMP/packaging.XXXXXX")"
-          bash scripts/package-app.sh "$WORK"
-          APP="$WORK/Super Mario Bros. Wonder.app"
-          printf 'int main(void) { return 0; }\n' > "$WORK/test.c"
-          clang -arch arm64 "$WORK/test.c" -o "$WORK/test"
-          mkdir -p "$APP/Contents/Resources/Wonder-nativo"
-          cp "$WORK/test" "$APP/Contents/Resources/Wonder-nativo/wonder"
-          cp "$WORK/test" "$APP/Contents/MacOS/WonderLauncher"
-          codesign --force --sign - "$APP"
-          bash scripts/verify.sh "$APP"
-          "$APP/Contents/MacOS/WonderLauncher"
-          echo "[PASS] Application packaging test completed"
