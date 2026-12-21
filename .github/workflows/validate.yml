@@ -1,0 +1,83 @@
+name: Engineering Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Repository and macOS Validation
+    runs-on: macos-15
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: System information
+        run: |
+          sw_vers
+          uname -m
+
+      - name: Validate repository structure
+        run: |
+          for FILE in \
+            README.md \
+            LICENSE \
+            CREDITS.md \
+            DISCLAIMER.md \
+            .gitignore \
+            docs/architecture.md \
+            docs/performance.md \
+            docs/troubleshooting.md \
+            docs/installation.md \
+            scripts/launch.sh \
+            scripts/verify.sh \
+            scripts/package-app.sh \
+            scripts/backup.sh
+          do
+            test -s "$FILE" || exit 1
+            echo "[PASS] $FILE"
+          done
+
+      - name: Validate Bash syntax
+        run: |
+          for SCRIPT in scripts/*.sh; do
+            bash -n "$SCRIPT" || exit 1
+            echo "[PASS] $SCRIPT"
+          done
+
+      - name: Check prohibited file types
+        run: |
+          if git ls-files | grep -Ei '\.(xci|nsp|nca|nro|nso|keys|key|pem|bin|rom|img|spv|metallib|zip|rar|7z|dmg|pkg)$|(^|/)(private|firmware|keys|[^/]+\.app)/'; then
+            echo "Prohibited files detected."
+            exit 1
+          fi
+          echo "[PASS] File type validation."
+
+      - name: Validate ARM64 environment
+        run: |
+          test "$(uname -m)" = "arm64"
+          echo "[PASS] Apple Silicon environment."
+
+      - name: Test application packaging
+        run: |
+          OUTPUT="$(mktemp -d)"
+          bash scripts/package-app.sh "$OUTPUT"
+          APP="$OUTPUT/Super Mario Bros. Wonder.app"
+          test -d "$APP/Contents/MacOS"
+          test -d "$APP/Contents/Resources"
+          test -d "$APP/Contents/Frameworks"
+          plutil -lint "$APP/Contents/Info.plist"
+          echo "[PASS] Application template validated."
+
+      - name: Validation summary
+        run: |
+          echo "## Engineering Validation" >> "$GITHUB_STEP_SUMMARY"
+          echo "All configured validation checks passed." >> "$GITHUB_STEP_SUMMARY"
