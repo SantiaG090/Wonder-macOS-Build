@@ -81,3 +81,8 @@ jobs:
         run: |
           echo "## Engineering Validation" >> "$GITHUB_STEP_SUMMARY"
           echo "All configured validation checks passed." >> "$GITHUB_STEP_SUMMARY"
+      
+      - name: Validate development environment
+        run: |
+          bash -n scripts/check-environment.sh
+          bash scripts/check-environment.sh
