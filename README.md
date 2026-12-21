@@ -5,6 +5,7 @@
 ![Hardware](https://img.shields.io/badge/Hardware-Apple_M4-red)
 ![Version](https://img.shields.io/badge/Version-1.0-blue)
 ![Status](https://img.shields.io/badge/Status-Locally_Tested-success)
+[![Engineering Validation](https://github.com/SantiaG090/Wonder-macOS-Build/actions/workflows/validate.yml/badge.svg)](https://github.com/SantiaG090/Wonder-macOS-Build/actions/workflows/validate.yml)
 
 ## Overview
 
