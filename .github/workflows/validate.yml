@@ -86,3 +86,17 @@ jobs:
         run: |
           bash -n scripts/check-environment.sh
           bash scripts/check-environment.sh
+            - name: Test macOS application packaging
+        run: |
+          WORK="$(mktemp -d "$RUNNER_TEMP/packaging.XXXXXX")"
+          bash scripts/package-app.sh "$WORK"
+          APP="$WORK/Super Mario Bros. Wonder.app"
+          printf 'int main(void) { return 0; }\n' > "$WORK/test.c"
+          clang -arch arm64 "$WORK/test.c" -o "$WORK/test"
+          mkdir -p "$APP/Contents/Resources/Wonder-nativo"
+          cp "$WORK/test" "$APP/Contents/Resources/Wonder-nativo/wonder"
+          cp "$WORK/test" "$APP/Contents/MacOS/WonderLauncher"
+          codesign --force --sign - "$APP"
+          bash scripts/verify.sh "$APP"
+          "$APP/Contents/MacOS/WonderLauncher"
+          echo "[PASS] Application packaging test completed"
