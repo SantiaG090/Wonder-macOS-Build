@@ -80,3 +80,40 @@ and authorized tooling only.
 
 Game files, encryption keys, firmware, proprietary assets
 and compiled game binaries are not included.
+## Upstream Repositories
+
+- [SuperMarioWonderRecomp](https://github.com/BelmanteGu/SuperMarioWonderRecomp)
+- [SwitchGamesRecomp](https://github.com/BelmanteGu/SwitchGamesRecomp)
+
+## Declared Build Requirements
+
+| Component | Requirement |
+|---|---|
+| CMake | 3.25 or newer |
+| Languages | C and C++ |
+| CMake project | SwitchGamesRecomp |
+| Target architecture | ARM64 for this integration |
+
+## Existing Engineering Tools
+
+- [Application launcher](../scripts/launch.sh)
+- [Architecture verification](../scripts/verify.sh)
+- [Application packaging](../scripts/package-app.sh)
+- [Local backup utility](../scripts/backup.sh)
+
+## Additional Documentation
+
+- [Architecture](architecture.md)
+- [Installation](installation.md)
+- [Performance](performance.md)
+- [Troubleshooting](troubleshooting.md)
+
+## Known Reproducibility Limitations
+
+- Original Git commit could not be recovered.
+- Original CMake cache is no longer available.
+- Exact compiler flags have not been independently recovered.
+- A clean build on another machine remains unverified.
+
+The upstream project should be consulted for its authorized
+source code and original documentation.
