@@ -1,0 +1,78 @@
+# Private game data
+private/
+data/
+romfs/
+exefs/
+firmware/
+keys/
+saves/
+save/
+analysis/
+
+# Game images
+*.xci
+*.nsp
+*.nca
+*.nro
+*.nso
+*.rom
+*.img
+
+# Encryption keys and credentials
+*.keys
+*.key
+*.pem
+.env
+.env.*
+prod.keys
+title.keys
+
+# Compiled and generated files
+build/
+build-*/
+generated/
+cache/
+shaders/
+*.bin
+*.o
+*.a
+*.so
+*.dylib
+*.spv
+*.metallib
+*.exe
+
+# macOS application bundles
+*.app/
+*.dmg
+*.pkg
+*.icns
+
+# Backups and compressed files
+backups/
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+temp/
+tmp/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE configuration
+.vscode/
+.idea/
